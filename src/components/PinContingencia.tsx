@@ -1,0 +1,12 @@
+import {useState} from 'react'
+import {useDB} from '../data/store'
+import {Button,Card,Field} from './ui'
+// A cópia offline é trancada com a própria senha do login (pedido do dono, 03/12/2026).
+export function PinContingencia() {
+ const {contingencia:c,definirPin,abrirPin,modo,sair}=useDB(),[senha,setSenha]=useState(''),[confirmacao,setConfirmacao]=useState(''),[ocupado,setOcupado]=useState(false)
+ if(!c||c.pin==='nenhum')return null
+ const criar=c.pin==='criar',bloqueado=c.pin==='bloqueado'
+ // No sistema real a senha só é conhecida no momento do login: para preparar, basta entrar de novo.
+ if(criar&&modo==='real')return <div className="mx-auto w-full max-w-xl p-4"><Card><h1 className="text-section">Preparar este computador</h1><p className="my-4 text-caption">Para este computador funcionar sem internet, saia e entre de novo com seu usuário e senha. Sem internet, o sistema vai pedir essa mesma senha.</p><Button disabled={ocupado} onClick={async()=>{setOcupado(true);try{await sair()}finally{setOcupado(false)}}}>Sair e entrar de novo</Button></Card></div>
+ return <div className="mx-auto w-full max-w-xl p-4"><Card><h1 className="text-section">{criar?'Senha para usar sem internet':bloqueado?'Senha bloqueada':'Abrir sem internet'}</h1><p className="my-4 text-caption">{criar?'Na demonstração, escolha uma senha de exemplo (mínimo de 6 caracteres). No sistema real é a própria senha do login.':bloqueado?'Cinco tentativas incorretas. Reconecte com sua conta para recuperar o acesso. A fila continua guardada.':'Digite sua senha do sistema, a mesma do login. Se ela foi trocada há pouco, use a senha com que você entrou pela última vez neste computador.'}</p>{!bloqueado&&<form className="space-y-4" onSubmit={async e=>{e.preventDefault();setOcupado(true);try{if(criar)await definirPin(senha,confirmacao);else await abrirPin(senha);setSenha('');setConfirmacao('')}finally{setOcupado(false)}}}><Field label="Senha"><input className="field" type="password" autoComplete="current-password" minLength={6} maxLength={72} value={senha} onChange={e=>setSenha(e.target.value)}/></Field>{criar&&<Field label="Repita a senha"><input className="field" type="password" autoComplete="off" maxLength={72} value={confirmacao} onChange={e=>setConfirmacao(e.target.value)}/></Field>}<Button type="submit" disabled={ocupado||senha.length<6||criar&&senha!==confirmacao}>{criar?'Guardar e preparar':'Abrir'}</Button></form>}</Card></div>
+}

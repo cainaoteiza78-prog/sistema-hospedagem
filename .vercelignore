@@ -1,0 +1,14 @@
+.env*
+*.pfx
+*.p12
+
+.vercel-sistema.json
+.producao-fumaca-*
+
+.vercel-sondas.json
+
+supabase/.temp/
+
+dist-e2e/
+
+arquivo-fiscal/

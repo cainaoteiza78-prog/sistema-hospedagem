@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+/*
+  Original palette and visual structure retained; identifying brand reference removed in audit candidate.
+*/
+@theme {
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+
+  --color-brand: #e28934;
+  --color-brand-2: #d07a28;
+  --color-brand-ink: #a9560f;
+  --color-brand-soft: #fbebdc;
+  --color-brand-50: #fdf6ef;
+
+  --color-ink: #2a2826;
+  --color-ink-2: #3a3734;
+  --color-graphite: #5e5d5e;
+  --color-muted: #6f6b66;
+  --color-faint: #a39e97;
+  --color-surface: #f5f2ee;
+  --color-line: #e5dfd8;
+  --color-white: #ffffff;
+
+  --color-mata: #5f7a5c;
+  --color-mata-50: #eaf0e8;
+  --color-ardosia: #4a6a82;
+  --color-ardosia-50: #e7eef3;
+  --color-ambar: #a86b0c;
+  --color-ambar-50: #fbf1de;
+  --color-danger: #b3372a;
+  --color-danger-50: #fbe9e6;
+  --color-success: #3f7a4a;
+  --color-success-50: #e7f2e9;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --shadow-card: 0 1px 2px rgb(42 40 38 / 0.05), 0 8px 24px rgb(42 40 38 / 0.06);
+  --shadow-pop: 0 20px 50px rgb(42 40 38 / 0.22);
+}
+
+@utility text-display { font-size: 1.75rem; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+@utility text-title { font-size: 1.375rem; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+@utility text-section { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; }
+@utility text-body { font-size: 0.9375rem; line-height: 1.5; }
+@utility text-caption { font-size: 0.8125rem; line-height: 1.45; }
+@utility text-micro { font-size: 0.75rem; line-height: 1.35; }
+@utility eyebrow { font-size: 0.75rem; line-height: 1.3; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+@utility tnum { font-variant-numeric: tabular-nums; }
+
+@layer base {
+html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--color-brand) 55%, transparent); outline-offset: 2px; }
+  
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 10px 14px;
+    color: var(--color-ink);
+    font-size: 1rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 25%, transparent); }
+  .field:disabled { background: var(--color-surface); color: var(--color-muted); }
+  .field[aria-invalid='true'] { border-color: var(--color-danger); }
+  select.field { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%235e5d5e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+  
+  /* Faixa "neblina" discreta no topo das telas públicas */
+  .neblina {
+    background:
+      radial-gradient(120% 60% at 10% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+      radial-gradient(90% 50% at 90% 10%, rgb(255 255 255 / 0.7), transparent 60%),
+      var(--color-surface);
+  }
+}
+
+.field { font-size: 16px; }
+
+@media (max-width: 1023px) {
+  input, select, textarea, .field { font-size: 16px; max-width: 100%; }
+  button { min-height: 44px; }
+  button[aria-label], button[title] { min-width: 44px; }
+  main, section, header, form, .grid > *, .flex > * { min-width: 0; }
+  p, h1, h2, h3, label, span { overflow-wrap: anywhere; }
+  table { overflow-wrap: normal; }
+  [role='dialog'][aria-modal] > div:first-child,
+  [role='dialog'][aria-modal] > div:last-child { flex-shrink: 0; }
+}
+
+/* Nota fiscal impressa / salva em PDF */
+@page { size: A4; margin: 8mm; }
+@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+@media print { .danfse-demo { min-height: 277mm; } .danfse-demo section { break-inside: avoid; } }

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"], "module": "ESNext", "moduleResolution": "bundler",
+    "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true,
+    "isolatedModules": true, "jsx": "react-jsx", "noEmit": true, "types": ["node", "vite/client"]
+  },
+  "include": ["api", "scripts", "tests", "src/data/repo/contrato.ts", "src/data/regras.ts", "src/data/types.ts"]
+}
